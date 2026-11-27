@@ -1,0 +1,191 @@
+/* Price Ledger — paper, ink, one sale red. No webfonts, no images. */
+:root {
+  --paper: #faf7f2;
+  --ink: #191613;
+  --muted: #6b6259;
+  --line: #ddd5c8;
+  --red: #b3261e;
+  --green: #1d6b34;
+  --amber: #8a5a00;
+  --card: #fffdf9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 0 18px 56px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--red); }
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 14px 0 10px;
+  border-bottom: 3px solid var(--ink);
+}
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: .06em;
+}
+.tag { color: var(--muted); font-size: 14px; }
+h1 { font-size: 29px; line-height: 1.15; margin: 14px 0 6px; }
+.lede { max-width: 72ch; color: #332d26; margin: 0 0 12px; }
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: 0 0 18px;
+}
+.strip div { background: var(--card); padding: 8px 14px; }
+.strip b {
+  display: block;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.strip span { color: var(--muted); font-size: 13px; }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: end;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.filters label { font-size: 13px; color: var(--muted); display: grid; gap: 3px; }
+.filters input, .filters select {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 9px;
+}
+.filters .search { flex: 1 1 260px; }
+.filters .search input { width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.chip {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.count { width: 100%; margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+table.ledger { width: 100%; border-collapse: collapse; background: var(--card); }
+.ledger th, .ledger td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.ledger thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  border-bottom: 2px solid var(--ink);
+}
+.ledger .n { color: var(--muted); width: 2em; }
+.ledger .deal a { color: var(--ink); font-weight: 650; text-decoration: none; }
+.ledger .deal a:hover { text-decoration: underline; }
+.ledger .cat { display: block; color: var(--muted); font-size: 12px; }
+.ledger .price, .ledger .was, .ledger .save {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger .price { font-weight: 750; font-size: 15px; }
+.ledger .save { color: var(--red); font-weight: 650; }
+.ledger .pct { display: block; color: var(--red); font-size: 12px; }
+.ledger .why { display: block; color: var(--muted); font-size: 12px; max-width: 26ch; }
+.ledger .checked { white-space: nowrap; font-size: 13px; }
+.ledger .src { display: block; color: var(--muted); font-size: 12px; }
+.ledger .go a { white-space: nowrap; font-size: 13px; font-weight: 650; }
+.ledger .empty td { text-align: center; color: var(--muted); padding: 28px; }
+.stamp {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.stamp.newlow { color: var(--green); background: #e7f3ea; }
+.stamp.strong { color: var(--green); }
+.stamp.good { color: #205d3a; }
+.stamp.fair { color: var(--amber); }
+.stamp.routine { color: var(--red); }
+.key { margin-top: 26px; border-top: 2px solid var(--ink); padding-top: 12px; }
+.key h2 { font-size: 18px; margin: 0 0 6px; }
+.key p { color: #332d26; max-width: 72ch; }
+.key ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.key li { display: flex; gap: 12px; align-items: baseline; }
+.key li span:last-child { color: var(--muted); font-size: 14px; }
+.back { margin-top: 18px; }
+.detail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin-top: 14px;
+}
+.detail .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.detail .prices div { border: 1px solid var(--line); padding: 12px; }
+.detail .prices span { display: block; color: var(--muted); font-size: 13px; }
+.detail .prices b {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.verdict-line { margin: 16px 0; font-size: 17px; }
+.detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; }
+.detail dt { font-weight: 700; }
+.detail dd { margin: 0; }
+.cta {
+  display: inline-block;
+  margin-top: 14px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 13px; }
+footer p { max-width: 80ch; }
+@media (max-width: 860px) {
+  h1 { font-size: 24px; }
+  .strip { grid-template-columns: repeat(2, 1fr); }
+  .strip b { font-size: 21px; }
+  /* Ledger becomes stacked cards: hide the header, show each row as a card. */
+  .ledger thead { display: none; }
+  .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+  .ledger tr { border: 1px solid var(--line); margin-bottom: 12px; padding: 6px 12px; }
+  .ledger td { border: 0; padding: 3px 0; }
+  .ledger .n { display: none; }
+  .ledger .deal a { font-size: 16px; }
+  .ledger .price { font-size: 20px; }
+  .ledger .was, .ledger .save { display: inline-block; margin-right: 12px; }
+  .ledger .why { max-width: none; }
+  .detail .prices { grid-template-columns: 1fr; }
+  .detail dl { grid-template-columns: 1fr; gap: 2px; }
+}
