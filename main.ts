@@ -4,7 +4,7 @@
 // 40 checked deals held in its own data file. Nothing it runs, styles or shows is
 // fetched over the network, and each deal links out to its store. This program hands
 // the site in: it copies app/ and screenshots/ from beside this file into the output
-// directory and writes /output/dossier.json, the summary the judge reads (the
+// directory and writes /output/dossier.json, the summary of the entry (the
 // screenshots, the first load's files and bytes, and the source), using the vendored
 // make.fun library. Leave vendor/makefun-frontend.ts exactly as the kit shipped it:
 // the scorer rebuilds the dossier with its own copy and compares the two byte for
@@ -31,7 +31,7 @@ if (existsSync(join(here, 'screenshots'))) {
 // The scorer's caps (from the kit's reference gate): at most 4 screenshots, each at
 // most 256 KiB; at most 993 files and directories in app/ and 16 MiB of app files.
 // The dossier text is capped at 160 KiB by buildDossier's text_max_bytes, so the
-// site's source stays small enough for the judge's outline to show it whole.
+// site's source stays small enough for the entry outline to show it whole.
 writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, {
